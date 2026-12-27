@@ -1,0 +1,16 @@
+NAME PROJECT: Chat Widget
+DESCRIPTION: Платформа для создания и управления чат-виджетами с возможностью интеграции на любые сайты, централизованной обработки диалогов и распределения обращений между сотрудниками и владельцем аккаунта в режиме реального времени.
+
+STACK: React | Next js | TypeScript | Tailwind | Framer motion (m version) | Jotai | Tanstack query | axios | Reach Hook form | Zod | classNames | twMerge | Lucide react | dayjs
+
+PLAN:
+
+[+] - Инициализация зависимостей
+[+] - Перенести типизацию и запросы в services
+[+] - Настроить axios
+[+] - Создать страницу входа/регистрации/сброса и восстановление пароля
+[+] - Создать layout для dashboard (header, sidebar)
+[+] - Разработать Profile settings страницу
+[+] - Разработать Employees страницу
+[+] - Разработать Workspace settings страницу
+[+] - Разработать Widget страницу

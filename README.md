@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💬 Chat Widget — Front-End Documentation
 
-## Getting Started
+Welcome to **Chat Widget** — a customer support platform for real-time conversations, team collaboration, and customizable website chat widgets.
 
-First, run the development server:
+This guide introduces the application, its technologies, and how to run it locally.
+
+---
+
+## 🌟 About the Project
+
+- 🔐 Account registration, sign-in, password recovery, and profile settings
+- 🏢 Multiple workspaces with owner, administrator, and agent permissions
+- 💬 Real-time support conversations, message history, read receipts, and typing indicators
+- 👥 Employee management, invitations, and ownership transfer
+- 🕒 Workspace and employee working hours
+- 📊 Personal and workspace dashboards, reports, and analytics
+- 🎨 Customizable chat widgets with live preview and website installation code
+- 🔄 Infinite scroll pagination and workspace search
+- 🌓 Light and dark themes with customizable accent colors
+
+---
+
+## 🧩 Technologies Used
+
+1. TypeScript and React
+2. Next.js (App Router, Cache Components)
+3. Tailwind CSS
+4. TanStack Query
+5. Axios
+6. Socket.IO Client
+7. Jotai
+8. React Hook Form and Zod
+9. Jose and js-cookie
+10. Day.js
+11. ApexCharts and React ApexCharts
+12. Lucide React, Sonner, classnames, and tailwind-merge
+
+---
+
+# 🛠 Installation & Setup Instructions
+
+## 📌 Prerequisites
+
+- Node.js (a supported LTS release, 22 or newer)
+- Yarn
+- A running Chat Widget back-end server
+
+Check your versions:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node -v
+yarn -v
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Setup Steps
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Step 1 — Get the project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Clone or download the front-end repository and open its root directory (`front-end` in the combined workspace).
 
-## Learn More
+### Step 2 — Start the back-end
 
-To learn more about Next.js, take a look at the following resources:
+Follow the back-end README to configure PostgreSQL, Redis, SMTP, and the API server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The default API address is `http://localhost:3000`. The front-end uses port `3001` to avoid a conflict with the API.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Step 3 — Install dependencies
 
-## Deploy on Vercel
+```bash
+yarn install
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Step 4 — Configure environment variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy `.env.example` to `.env` in the project root. The following variables are required:
+
+| Variable | Description |
+| --- | --- |
+| `NODE_ENV` | Application environment |
+| `NEXT_PUBLIC_API_URL` | Back-end base URL, also used for Socket.IO |
+| `JWT_ACCESS_SECRET` | Server-side access token verification secret |
+| `JWT_REFRESH_SECRET` | Server-side refresh token verification secret |
+
+Use the same JWT secret values as the back-end. Keep them private; never prefix them with `NEXT_PUBLIC_` or commit your `.env` file.
+
+### Step 5 — Run the development server
+
+```bash
+yarn dev --port 3001
+```
+
+Open [http://localhost:3001](http://localhost:3001).
+
+---
+
+## ⚙️ Production Build
+
+```bash
+yarn build
+yarn start --port 3001
+```
+
+---
+
+## 📁 Project Structure
+
+| Directory | Purpose |
+| --- | --- |
+| `src/app` | Application routes, layouts, and page-specific components |
+| `src/components` | Shared UI components, elements, and layouts |
+| `src/api`, `src/services` | HTTP requests and real-time connections |
+| `src/hooks`, `src/stores`, `src/providers` | Shared hooks, state, and providers |
+| `src/config`, `src/constants`, `src/types`, `src/utils` | Shared configuration and utilities |
+| `src/schemas` | Shared validation schemas |
+| `src/server-actions` | Server-side actions and authentication helpers |
+| `public` | Static assets and embeddable widget script |

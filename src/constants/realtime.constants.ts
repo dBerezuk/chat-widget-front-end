@@ -1,0 +1,3 @@
+export const TYPING_EXPIRATION = 4000
+export const TYPING_INTERVAL = 1000
+export const TYPING_IDLE_TIMEOUT = 2000
